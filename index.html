@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💼 Job Search Portal</h1>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="saved-toggle" id="savedToggle">
+                    <span>📌 Saved Jobs</span>
+                    <span class="badge" id="savedCount">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search and Filters -->
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Search by job title or company...">
+            </div>
+            
+            <div class="filters">
+                <select id="locationFilter" class="filter-select">
+                    <option value="">All Locations</option>
+                    <option value="New York">New York</option>
+                    <option value="San Francisco">San Francisco</option>
+                    <option value="Remote">Remote</option>
+                    <option value="London">London</option>
+                    <option value="Berlin">Berlin</option>
+                    <option value="Toronto">Toronto</option>
+                </select>
+
+                <select id="typeFilter" class="filter-select">
+                    <option value="">All Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Remote">Remote</option>
+                </select>
+
+                <select id="sortFilter" class="filter-select">
+                    <option value="newest">Newest First</option>
+                    <option value="salary-high">Salary: High to Low</option>
+                    <option value="salary-low">Salary: Low to High</option>
+                </select>
+
+                <button id="clearFilters" class="clear-btn">Clear Filters</button>
+            </div>
+        </section>
+
+        <!-- Results Count -->
+        <div class="results-info">
+            <p id="resultsCount">Showing 0 jobs</p>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading jobs...</p>
+        </div>
+
+        <!-- Job Listings -->
+        <section class="jobs-container" id="jobsContainer"></section>
+
+        <!-- Saved Jobs Section -->
+        <section class="saved-jobs-section" id="savedJobsSection">
+            <div class="saved-header">
+                <h2>📌 Saved Jobs</h2>
+                <button class="close-saved" id="closeSaved">×</button>
+            </div>
+            <div class="saved-jobs-list" id="savedJobsList"></div>
+        </section>
+
+        <!-- Job Details Modal -->
+        <div class="modal" id="jobModal">
+            <div class="modal-content">
+                <button class="close-modal" id="closeModal">×</button>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
